@@ -1,6 +1,6 @@
 FROM alpine:latest
 
-RUN apk add --no-cache rsync rsnapshot tzdata
+RUN apk add --no-cache rsync rsnapshot tzdata tini
 
 COPY src/crontab.sh /var/spool/cron/crontabs/root
 COPY src/entry.sh /srv/entry.sh
@@ -12,4 +12,5 @@ VOLUME /out
 VOLUME /in
 WORKDIR /srv
 
-ENTRYPOINT ["sh", "-c", "/srv/entry.sh"]
+# tini as PID 1 forwards SIGTERM (-g: to the whole process group, incl. a running rsnapshot)
+ENTRYPOINT ["/sbin/tini", "-g", "--", "/srv/entry.sh"]

@@ -11,4 +11,4 @@ else
 fi
 
 echo 'starting crond'
-/usr/sbin/crond -f -l 0
+exec /usr/sbin/crond -f -l 0

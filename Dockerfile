@@ -1,6 +1,6 @@
 FROM alpine:latest
 
-RUN apk add --no-cache rsync rsnapshot
+RUN apk add --no-cache rsync rsnapshot tzdata
 
 COPY src/crontab.sh /var/spool/cron/crontabs/root
 COPY src/entry.sh /srv/entry.sh
